@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Surprise</title>
+</head>
+<body style="background-color: #fff0f3; margin: 0; display: flex; align-items: center; justify-content: center; height: 100vh; overflow: hidden;">
+
+    <div id="container" style="text-align: center; font-family: 'Arial', sans-serif; width: 100%;">
+        <h2 id="status" style="color: #ff4d6d;">Finding your perfect partner...</h2>
+        
+        <div style="width: 250px; height: 15px; border: 2px solid #ff4d6d; border-radius: 10px; margin: 20px auto; overflow: hidden; background: white;">
+            <div id="bar" style="width: 0%; height: 100%; background: #ff4d6d; transition: width 0.1s;"></div>
+        </div>
+
+        <p id="msg" style="font-weight: bold; color: #555;"></p>
+        
+        <button id="fixBtn" style="display: none; padding: 12px 25px; background: #ff4d6d; color: white; border: none; border-radius: 25px; cursor: pointer; font-size: 16px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+            Fix System Error
+        </button>
+    </div>
+
+    <script>
+        let width = 0;
+        let bar = document.getElementById("bar");
+        let status = document.getElementById("status");
+        let msg = document.getElementById("msg");
+        let fixBtn = document.getElementById("fixBtn");
+
+        let interval = setInterval(() => {
+            if (width >= 99) {
+                clearInterval(interval);
+                status.innerText = "Error: System Overload! ⚠️";
+                msg.innerText = "Reason: I love you sooo much... ❤️";
+                fixBtn.style.display = "inline-block";
+            } else {
+                width++;
+                bar.style.width = width + "%";
+            }
+        }, 30);
+
+        fixBtn.onclick = () => {
+            document.body.innerHTML = `
+                <div style="text-align:center; font-family: 'Arial', sans-serif; padding: 20px; animation: fadeIn 0.8s ease-in;">
+                    <h1 style="color:#ff4d6d; font-size: 28px; margin-bottom: 20px;">Will You Be My Valentine? ❤️</h1>
+                    
+                    <div style="margin: 0 auto; width: 250px; height: 250px; display: flex; align-items: center; justify-content: center; background: #ffe4e9; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzH7kR8ud8T_c6qEqADw308toTPdcqNF_cqQ&s" 
+                             alt="Valentine GIF" 
+                             onerror="this.parentElement.innerHTML='<span style=\'font-size:100px;\'>💝</span>'"
+                             style="width: 100%; height: auto;">
+                    </div>
+
+                    <p style="color:#ff8fa3; font-size: 18px; margin-top: 25px; font-weight: bold;">
+                        "You make my heart skip a beat!"
+                    </p>
+                </div>
+
+                <style>
+                    @keyframes fadeIn {
+                        from { opacity: 0; }
+                        to { opacity: 1; }
+                    }
+                </style>
+            `;
+        };
+    </script>
+</body>
+</html>
